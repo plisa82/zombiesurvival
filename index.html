@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Zombie Apocalypse: The Last Survivor</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#ddd;font-family:system-ui,-apple-system,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+  canvas{display:block}
+  #crosshair{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.85);pointer-events:none;box-shadow:0 0 4px #000}
+  #stamina{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:180px;height:8px;background:rgba(255,255,255,.15);pointer-events:none}
+  #stamina>div{height:100%;width:100%;background:#c9a13b}
+  #overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.82);padding:20px;box-sizing:border-box}
+  #overlay[hidden]{display:none}
+  h1{margin:0;font-size:clamp(20px,5vw,34px);letter-spacing:2px;color:#e7e0d0;text-align:center}
+  .panel{display:flex;flex-direction:column;gap:10px;min-width:min(320px,85vw);font-size:14px}
+  .panel label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  select,input[type=range]{font-size:14px}
+  button.main{padding:14px 36px;font-size:18px;background:#7a1212;color:#fff;border:0;border-radius:6px;letter-spacing:1px}
+  #touch{position:fixed;inset:0;display:none;pointer-events:none}
+  body.touch #touch{display:block}
+  #look,#move-zone{position:absolute;top:0;height:100%;pointer-events:auto}
+  #look{right:0;width:50%}
+  #move-zone{left:0;width:50%}
+  .btn{position:absolute;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:600;pointer-events:auto;display:flex;align-items:center;justify-content:center}
+  #btn-jump{right:22px;bottom:150px}
+  #btn-crouch{right:112px;bottom:70px}
+</style>
+</head>
+<body>
+<div id="crosshair"></div>
+<div id="stamina"><div id="stamina-fill"></div></div>
+
+<div id="overlay">
+  <h1>ZOMBIE APOCALYPSE<br>THE LAST SURVIVOR</h1>
+  <button class="main" id="start">START</button>
+  <div class="panel">
+    <label>Sensitivity <input type="range" id="sens" min="0.3" max="2.5" step="0.1"><span id="sens-val"></span></label>
+    <label>Graphics
+      <select id="quality">
+        <option value="auto">Auto</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+  </div>
+  <div style="font-size:12px;opacity:.6">WASD / Mouse, Space = jump, C = crouch, Shift = sprint</div>
+</div>
+
+<div id="touch">
+  <div id="move-zone"></div>
+  <div id="look"></div>
+  <button class="btn" id="btn-jump">JUMP</button>
+  <button class="btn" id="btn-crouch">CROUCH</button>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
